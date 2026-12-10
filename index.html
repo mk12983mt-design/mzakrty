@@ -38,6 +38,8 @@ input[type=date]{border:1px solid var(--ln);background:var(--bg);color:var(--ink
 .sh{padding:10px 4px}.sh b{display:block;font-size:.78rem;line-height:1.4}.sh small{font-size:.68rem}
 .sb{width:60px;height:60px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;filter:grayscale(1)}
 .sh.on .sb{filter:none}
+.adb{position:sticky;top:0;z-index:4;margin:0 0 12px;background:var(--hl);color:var(--oh);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:.9rem}
+.adb a{color:inherit;text-decoration:none;flex:1}.adt{font-size:.65rem;opacity:.75;border:1px solid currentColor;border-radius:6px;padding:0 6px}
 .tab{display:none}.tab.on{display:block}
 #gate,#act{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 24px}
 #gate .card,#act .card{max-width:440px;margin:0 auto}
@@ -83,17 +85,19 @@ input[type=date]{border:1px solid var(--ln);background:var(--bg);color:var(--ink
 </div>
 <div id="act" style="display:none">
 <div class="card">
-<h1>فعّل التطبيق</h1>
-<p class="mu">اكتب كود التفعيل اللي استلمته بعد الدفع.</p>
+<h1>إزالة الإعلانات</h1>
+<p class="mu">اكتب كود التفعيل بعد الدفع عشان تشيل الإعلانات.</p>
 <label for="ac">كود التفعيل</label>
 <input type="text" id="ac" placeholder="MZ-XXXX-XXXX" autocomplete="off" autocapitalize="characters" style="direction:ltr;text-align:center;letter-spacing:2px">
 <p class="err" id="ae" role="alert"></p>
 <button class="btn" id="ab2" style="width:100%" type="button">تفعيل</button>
 <p class="mu" style="margin-top:14px;text-align:center">لسه معندكش كود؟</p>
 <a class="btn alt" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="https://wa.me/201112447886?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D9%88%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%AA%D9%8A" rel="noopener">اطلب الكود على واتساب</a>
+<button class="btn alt" id="acx" type="button" style="width:100%;margin-top:8px">رجوع</button>
 </div>
 </div>
 <div class="app">
+<div id="ad" class="adb" style="display:none"><a id="adl" href="#" target="_blank" rel="noopener"></a><span class="adt">إعلان</span></div>
 <section class="tab on" id="t-home">
 <h1>مذاكرتي</h1>
 <div class="card">
@@ -112,6 +116,7 @@ input[type=date]{border:1px solid var(--ln);background:var(--bg);color:var(--ink
 <div class="bar"><i id="gb" style="width:0"></i></div><p class="mu" id="gt" style="margin-top:6px"></p></div>
 <div class="card"><h2>تحدي اليوم</h2><p id="chp" style="margin-bottom:10px"></p><button class="btn hl" id="chb" type="button">خلصت التحدي</button></div>
 <div class="card"><h2>دروعك</h2><p class="mu" id="shc"></p><div class="bar"><i id="shb2" style="width:0"></i></div><button class="btn alt" id="shgo" type="button" style="margin-top:12px">شوف كل الدروع</button></div>
+<div class="card" id="rm"><h2>بدون إعلانات</h2><p class="mu" style="margin-bottom:10px">فعّل التطبيق بكود وشيل الإعلانات.</p><button class="btn hl" id="rmb" type="button">عندي كود تفعيل</button></div>
 </section>
 <section class="tab" id="t-timer">
 <h1>مؤقت المذاكرة</h1>
@@ -182,16 +187,45 @@ function key(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+
 function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},3500)}
 function hrs(s){return (s/3600).toFixed(1).replace('.0','')}
 var HS=["0acbc362233aa18b","e3e5a08eecd90dce","c5db5db09c78c59b","369b59dc904f1e46","b99ce993394338b7","54d0d90dc42a39b3","db3dd63f59f083dd","4a6b153d97afda95","c8ae167f6cd1d497","14b65d5f17c4cb76","2cfad91042bfc475","2196e8188c4ce29d","753df9bcd1ec64b7","d6d3e7f53aed026e","39e192c0829cc4d3","634e18bf2b5da409","ccfce01abfb89152","927e9ed1bd3ec0ed","beeedaaccdf07719","6fa79f1b5f1574d8","c6ba921a89ac62b8","6c63a85cd158b1a8","ea280124df096732","15b7b1f122be1bf8","2a3243dde2547e17","d6ba8a12ef5734a1","d856f1851a3629f9","2572658abfb05b0e","dd66ebe6d6f5a933","43c9c3e6bbb5cb47","52187974214c920a","6093881be02843dd","b42c0aef50baafd6","5a2f7647aee6d5e7","975abcf535371e64","9fc9bc34d6d7c352","a56f21f53cbb0a4d","c915604cb01bbfb8","fa197c34913a0120","ae9e3fd2b21e494e","b3f5cb7c321eecd9","216cd3bf57a5117f","1c3b298c24f46d26","eb209e4f4b1a215b","f78110f0c3ce5b80","91717d337348aa7b","4b70e1c3e1953695","760aa94c8ef7aef5","fb4fc97c6408490c","8d1d579620e7f41e","218f180fae28dde3","8970c4ea2a3e3a41","5c4c203d27c5245f","3e355a079f66cad5","4b35f2cd3ebe4a2d","489f973e3a5fdb4d","7ffdbe035e9c9437","387e37810650d8a7","e16d2b8e7e83e772","3c6fc17ba9f25783","12c79c7d66728261","f5cd8c5fd776f9ef","57d0497e3807f9b4","78561b5b20eab5ff","4f17a188b60caca8","74dc87f01557bc55","1050d4673a9e0d03","ac9c7857f652f6db","2e226c95936ccfd7","545035e71c34a332","69447a37a1d1469e","4241c20dfdf43371","e6dd1ebd187f5983","83e40be199636731","1c13ebbb51bf29ee","bf17567a58dedf09","6b31d30cf00ec13b","520cad08fd8d1dd8","1ab84866a1ac9c94","b6a720bc07d478e3","e21056fbfcc37ce4","9744009655598845","d573f3a825f9d624","7efdbac1acdab8ea","562f23ad1ccb6139","3f0563b6fc67a2e4","b86f768c335fdb57","e3223b5476d5827b","f8bfeec380dc8e52","4d75428e4cadc9fc","d645dcde03b944ab","5bbf21b768225243","e419990204fd73c6","34aec9783ced5948","9233c2edc3463827","2c198e91e28b9a77","a0bef735c6e3e44f","121eacbd686960d0","82e9314bd8e54e2b","daf1598d1f372c49"];
-function gate(){$('gate').style.display=S.u?'none':'block';$('act').style.display=(S.u&&!S.act)?'block':'none'}
-function sha(t){var b=new TextEncoder().encode(t);return crypto.subtle.digest('SHA-256',b).then(function(d){
+var showAct=false;
+var WA='https://wa.me/201112447886?text=';
+var ADS=[{t:'📢 أعلن هنا: وصّل إعلانك لآلاف الطلاب',l:WA+encodeURIComponent('عايز أعلن في تطبيق مذاكرتي')},{t:'🚫 عايز تشيل الإعلانات؟ فعّل التطبيق بكود',a:1}];
+var ai=0;
+function showAd(){var a=ADS[ai%ADS.length],el=$('adl');el.textContent=a.t;el.href=a.l||'#';el.onclick=a.a?function(ev){ev.preventDefault();showAct=true;gate()}:null}
+setInterval(function(){ai++;showAd()},8000);
+function gate(){$('gate').style.display=S.u?'none':'block';$('act').style.display=(S.u&&showAct&&!S.act)?'block':'none';
+$('ad').style.display=(S.u&&!S.act)?'flex':'none';$('rm').style.display=S.act?'none':'block';showAd()}
+$('acx').onclick=function(){showAct=false;gate()};
+$('rmb').onclick=function(){showAct=true;gate()};
+function sha256js(m){
+var K=[1116352408, 1899447441, 3049323471, 3921009573, 961987163, 1508970993, 2453635748, 2870763221, 3624381080, 310598401, 607225278, 1426881987, 1925078388, 2162078206, 2614888103, 3248222580, 3835390401, 4022224774, 264347078, 604807628, 770255983, 1249150122, 1555081692, 1996064986, 2554220882, 2821834349, 2952996808, 3210313671, 3336571891, 3584528711, 113926993, 338241895, 666307205, 773529912, 1294757372, 1396182291, 1695183700, 1986661051, 2177026350, 2456956037, 2730485921, 2820302411, 3259730800, 3345764771, 3516065817, 3600352804, 4094571909, 275423344, 430227734, 506948616, 659060556, 883997877, 958139571, 1322822218, 1537002063, 1747873779, 1955562222, 2024104815, 2227730452, 2361852424, 2428436474, 2756734187, 3204031479, 3329325298];
+var s=unescape(encodeURIComponent(m)),n=s.length,w=[],H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225],i;
+for(i=0;i<n;i++)w[i>>2]|=s.charCodeAt(i)<<(24-(i%4)*8);
+w[n>>2]|=0x80<<(24-(n%4)*8);
+w[((n+8>>6)+1)*16-1]=n*8;
+for(var o=0;o<w.length;o+=16){
+var a=H.slice(),W=[];
+for(var t=0;t<64;t++){
+if(t<16)W[t]=w[o+t]|0;
+else{var x=W[t-15],y=W[t-2];W[t]=(W[t-16]+(((x>>>7)|(x<<25))^((x>>>18)|(x<<14))^(x>>>3))+W[t-7]+(((y>>>17)|(y<<15))^((y>>>19)|(y<<13))^(y>>>10)))|0}
+var e=a[4],A=a[0];
+var T1=(a[7]+(((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)))+((e&a[5])^(~e&a[6]))+K[t]+W[t])|0;
+var T2=((((A>>>2)|(A<<30))^((A>>>13)|(A<<19))^((A>>>22)|(A<<10)))+((A&a[1])^(A&a[2])^(a[1]&a[2])))|0;
+a=[(T1+T2)|0,A,a[1],a[2],(a[3]+T1)|0,e,a[5],a[6]];
+}
+for(i=0;i<8;i++)H[i]=(H[i]+a[i])|0;
+}
+return H.map(function(v){return ('00000000'+(v>>>0).toString(16)).slice(-8)}).join('');
+}
+function sha(t){if(window.crypto&&crypto.subtle&&window.isSecureContext){var b=new TextEncoder().encode(t);return crypto.subtle.digest('SHA-256',b).then(function(d){
 return Array.from(new Uint8Array(d)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
+return Promise.resolve(sha256js(t))}
 $('ab2').onclick=function(){
 var c=$('ac').value.toUpperCase().replace(/[^A-Z0-9]/g,''),e=$('ae');
 if(c.length<10){e.textContent='اكتب الكود كامل.';return}
-if(!window.crypto||!crypto.subtle){e.textContent='افتح التطبيق من رابط آمن (https) عشان التفعيل يشتغل.';return}
 sha('mz26|'+c).then(function(h){
 if(HS.indexOf(h.slice(0,16))<0){e.textContent='الكود غير صحيح. راجع الكود وجرب تاني.';return}
-e.textContent='';S.act=true;save();gate();render();toast('تم التفعيل. ذاكر بنجاح!')})};
+e.textContent='';S.act=true;showAct=false;save();gate();render();toast('تم التفعيل. ذاكر بنجاح!')})};
 $('gs').onclick=function(){
 var p=$('ph').value.trim(),g=$('gr').value,c=$('co').value,e=$('ge');
 if(!/^\+?[0-9\s\-]{8,16}$/.test(p)){e.textContent='اكتب رقم هاتف صحيح (8 أرقام على الأقل).';return}
